@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Patient Care Classification System</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#2193b0,#6dd5ed);
+text-align:center;
+padding:40px;
+}
+
+.container{
+background:white;
+width:400px;
+margin:auto;
+padding:30px;
+border-radius:12px;
+box-shadow:0px 0px 15px rgba(0,0,0,0.3);
+}
+
+h1{
+color:#2c3e50;
+}
+
+input{
+width:90%;
+padding:10px;
+margin:10px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+background:#27ae60;
+color:white;
+padding:12px 20px;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#219150;
+}
+
+.result{
+margin-top:20px;
+font-size:18px;
+font-weight:bold;
+color:#e74c3c;
+}
+</style>
+
+<script>
+function classifyPatient(){
+var hb=parseFloat(document.getElementById("hb").value);
+var rbc=parseFloat(document.getElementById("rbc").value);
+var wbc=parseFloat(document.getElementById("wbc").value);
+var platelet=parseFloat(document.getElementById("platelet").value);
+
+var result="";
+
+if(hb < 10){
+result="Patient Condition: Anemia Risk";
+}
+else if(wbc > 11000){
+result="Patient Condition: Possible Infection";
+}
+else if(platelet < 150000){
+result="Patient Condition: Low Platelet Risk";
+}
+else{
+result="Patient Condition: Normal";
+}
+
+document.getElementById("output").innerHTML=result;
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+<h1>Patient Care Classification System</h1>
+
+<input type="number" id="hb" placeholder="Enter Hemoglobin (Hb)">
+<input type="number" id="rbc" placeholder="Enter RBC Count">
+<input type="number" id="wbc" placeholder="Enter WBC Count">
+<input type="number" id="platelet" placeholder="Enter Platelet Count">
+
+<br><br>
+
+<button onclick="classifyPatient()">Analyze Patient</button>
+
+<div class="result" id="output"></div>
+
+</div>
+
+</body>
+</html>
